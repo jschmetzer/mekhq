@@ -340,6 +340,51 @@ class ContractUtilitiesFormationSizingTest {
 
 
     /**
+     * Formations roled out of the line - Reserve, Auxiliary, and Training - are not combat elements, so they must not
+     * inflate the number of units a contract requires. {@link ContractUtilities#getDeploymentDeficit} already excludes
+     * these roles when counting what the player has actually deployed, so counting them here leaves a campaign
+     * permanently in deficit for units it is never expected to field.
+     */
+    @ParameterizedTest
+    @MethodSource(value = "getFormationSizesForTests")
+    void testNonCombatRolesExcludedFromRequiredUnits(int formationSize) {
+        // Arrange
+        ArrayList<CombatTeam> mockedCombatTeams = new ArrayList<>();
+        mockedCombatTeams.add(getMockLanceCombatTeam(formationSize)); // FRONTLINE, counts
+        mockedCombatTeams.add(getMockLanceCombatTeamWithRole(formationSize, CombatRole.RESERVE));
+        mockedCombatTeams.add(getMockLanceCombatTeamWithRole(formationSize, CombatRole.AUXILIARY));
+        mockedCombatTeams.add(getMockLanceCombatTeamWithRole(formationSize, CombatRole.TRAINING));
+
+        when(mockCampaign.getPlayerForce().getCombatTeamsAsList(mockCampaign)).thenReturn(mockedCombatTeams);
+
+        // Act
+        int requiredUnits = ContractUtilities.calculateBaseNumberOfUnitsRequiredInCombatTeams(mockCampaign);
+
+        // Assert - only the FRONTLINE formation counts
+        assertEquals(formationSize, requiredUnits);
+    }
+
+    /**
+     * Cadre formations are fielded by a cadre-duty contract, and {@link ContractUtilities#getDeploymentDeficit} counts
+     * them for such a contract, so they continue to count toward required units here.
+     */
+    @ParameterizedTest
+    @MethodSource(value = "getFormationSizesForTests")
+    void testCadreRoleStillCountsTowardRequiredUnits(int formationSize) {
+        // Arrange
+        ArrayList<CombatTeam> mockedCombatTeams = new ArrayList<>();
+        mockedCombatTeams.add(getMockLanceCombatTeamWithRole(formationSize, CombatRole.CADRE));
+
+        when(mockCampaign.getPlayerForce().getCombatTeamsAsList(mockCampaign)).thenReturn(mockedCombatTeams);
+
+        // Act
+        int requiredUnits = ContractUtilities.calculateBaseNumberOfUnitsRequiredInCombatTeams(mockCampaign);
+
+        // Assert
+        assertEquals(formationSize, requiredUnits);
+    }
+
+    /**
      * Lance-level formation, not necessarily a lance
      *
      * @param formationSize number of units in the formation
@@ -351,6 +396,27 @@ class ContractUtilitiesFormationSizingTest {
         int forceId = mockFormation.getId();
 
         when(mockFormation.getCombatRoleInMemory()).thenReturn(CombatRole.FRONTLINE);
+
+        CombatTeam mockLance = mock(CombatTeam.class);
+        when(mockLance.getSize(mockCampaign)).thenReturn(formationSize);
+        when(mockLance.getFormation(mockCampaign)).thenReturn(mockFormation);
+        when(mockLance.getFormationId()).thenReturn(forceId);
+        return mockLance;
+    }
+
+    /**
+     * As {@link #getMockLanceCombatTeam(int)}, but with an explicit combat role rather than FRONTLINE.
+     *
+     * @param formationSize number of units in the formation
+     * @param role          the combat role the formation is assigned
+     *
+     * @return A mocked CombatTeam of the desired size and role
+     */
+    private CombatTeam getMockLanceCombatTeamWithRole(int formationSize, CombatRole role) {
+        Formation mockFormation = getMockLanceForce(formationSize);
+        int forceId = mockFormation.getId();
+
+        when(mockFormation.getCombatRoleInMemory()).thenReturn(role);
 
         CombatTeam mockLance = mock(CombatTeam.class);
         when(mockLance.getSize(mockCampaign)).thenReturn(formationSize);
