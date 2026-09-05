@@ -114,9 +114,11 @@ public class ContractUtilities {
      * Calculates the effective number of units available in the given campaign based on unit types and roles.
      *
      * <p>
-     * This method iterates through all combat teams in the specified campaign, ignoring combat teams with the auxiliary
-     * role. For each valid combat team, it retrieves the associated force and evaluates all units within that force.
-     * The unit contribution to the total is determined based on its type. See {@link CombatTeam#getSize(Campaign)}
+     * This method iterates through all combat teams in the specified campaign, counting only those whose formation is
+     * a {@link mekhq.campaign.force.FormationType#STANDARD} formation in a line role. Formations roled Reserve,
+     * Auxiliary, or Training are skipped, matching the roles {@link #getDeploymentDeficit(Campaign, AbstractContract)}
+     * excludes when counting deployed strength. For each counted combat team, the unit contribution to the total is
+     * determined based on its type. See {@link CombatTeam#getSize(Campaign)}
      *
      * <p>
      * Units that aren’t associated with a valid combat team or can’t be fetched due to missing data are ignored. The
@@ -137,6 +139,16 @@ public class ContractUtilities {
             }
 
             if (!formation.isFormationType(STANDARD)) {
+                continue;
+            }
+
+            // Formations roled out of the line are not combat elements, so they must not inflate the requirement.
+            // getDeploymentDeficit() already excludes Reserve, Auxiliary, and Training when counting what the player
+            // has actually deployed; counting them here leaves a campaign permanently in deficit for units it is
+            // never expected to field. Cadre is deliberately kept, matching getDeploymentDeficit(), which counts it
+            // for a cadre-duty contract.
+            CombatRole combatRole = formation.getCombatRoleInMemory();
+            if (combatRole.isReserve() || combatRole.isAuxiliary() || combatRole.isTraining()) {
                 continue;
             }
 
