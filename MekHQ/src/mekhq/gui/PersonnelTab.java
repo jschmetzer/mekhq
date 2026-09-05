@@ -265,6 +265,10 @@ public final class PersonnelTab extends CampaignGuiTab {
         chkGroupByUnit = new JCheckBox(resourceMap.getString("chkGroupByUnit.text"));
         chkGroupByUnit.setToolTipText(resourceMap.getString("chkGroupByUnit.toolTipText"));
         chkGroupByUnit.addActionListener(e -> {
+            // Clear the selection before the model shrinks: JTable caches the selection as model
+            // indices and restores them on the next sort, which throws if a cached index is now
+            // out of range. refreshPersonnelList() guards the same mutation the same way.
+            personnelTable.clearSelection();
             getPersonnelTableModel().setGroupByUnit(chkGroupByUnit.isSelected());
             getPersonnelTableModel().refreshData();
             changePersonnelView();
