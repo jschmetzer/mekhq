@@ -331,6 +331,16 @@ public final class CampaignOption<T> {
           of(Double.class, 1.0, "utilitySkillTrainingCostMultiplier");
     public static final CampaignOption<Double> ROLEPLAY_SKILL_TRAINING_COST_MULTIPLIER =
           of(Double.class, 0.0, "roleplaySkillTrainingCostMultiplier");
+    public static final CampaignOption<Boolean> OFF_CONTRACT_TRAINING =
+          of(Boolean.class, false, "offContractTraining");
+    public static final CampaignOption<Integer> OFF_CONTRACT_TRAINING_FEE_QUESTIONABLE =
+          of(Integer.class, 10_000, "offContractTrainingFeeQuestionable");
+    public static final CampaignOption<Integer> OFF_CONTRACT_TRAINING_FEE_MINOR =
+          of(Integer.class, 15_000, "offContractTrainingFeeMinor");
+    public static final CampaignOption<Integer> OFF_CONTRACT_TRAINING_FEE_STANDARD =
+          of(Integer.class, 25_000, "offContractTrainingFeeStandard");
+    public static final CampaignOption<Integer> OFF_CONTRACT_TRAINING_FEE_GREAT =
+          of(Integer.class, 40_000, "offContractTrainingFeeGreat");
     public static final CampaignOption<Boolean> ONLY_COMMANDERS_MATTER_VEHICLES =
           of(Boolean.class, false, "onlyCommandersMatterVehicles");
     public static final CampaignOption<Boolean> ONLY_COMMANDERS_MATTER_INFANTRY =

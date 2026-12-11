@@ -56,6 +56,7 @@ import static mekhq.campaign.personnel.Bloodmark.getBloodhuntSchedule;
 import static mekhq.campaign.personnel.DiscretionarySpending.performDiscretionarySpending;
 import static mekhq.campaign.personnel.PersonnelOptions.*;
 import static mekhq.campaign.personnel.education.EducationController.getAcademy;
+import static mekhq.campaign.personnel.education.OffContractTraining.processOffContractTraining;
 import static mekhq.campaign.personnel.education.TrainingCombatTeams.processTrainingCombatTeams;
 import static mekhq.campaign.personnel.enums.BloodmarkLevel.BLOODMARK_ZERO;
 import static mekhq.campaign.personnel.lifeEvents.CommandersDayAnnouncement.isCommandersDay;
@@ -476,6 +477,11 @@ public class CampaignNewDayManager {
         // Process New Day for AtB
         if (campaignOptions.isUseStratCon()) {
             processNewDayATB();
+        }
+
+        // Training teams keep training between contracts, with or without StratCon
+        if (today.getDayOfWeek() == DayOfWeek.MONDAY) {
+            processOffContractTraining(campaign);
         }
 
         Familiarity.processPeriodicFamiliarity(campaign, today);

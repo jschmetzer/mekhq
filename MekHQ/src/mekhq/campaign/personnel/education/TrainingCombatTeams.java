@@ -58,6 +58,7 @@ import java.util.UUID;
 import java.util.Vector;
 
 import jakarta.annotation.Nonnull;
+import jakarta.annotation.Nullable;
 import megamek.codeUtilities.StringUtility;
 import megamek.logging.MMLogger;
 import mekhq.MekHQ;
@@ -78,6 +79,7 @@ import mekhq.campaign.personnel.skills.InfantryGunnerySkills;
 import mekhq.campaign.personnel.skills.ScoutingSkills;
 import mekhq.campaign.personnel.skills.Skill;
 import mekhq.campaign.personnel.skills.SkillModifierData;
+import mekhq.campaign.personnel.skills.SkillTrainingCosts;
 import mekhq.campaign.personnel.skills.SkillType;
 import mekhq.campaign.personnel.skills.enums.MarginOfSuccess;
 import mekhq.campaign.personnel.turnoverAndRetention.Fatigue;
@@ -157,14 +159,29 @@ public class TrainingCombatTeams {
                 }
             }
 
-            Formation formation = combatTeam.getFormation(campaign);
-            List<Formation> allFormations = new ArrayList<>();
-            allFormations.add(formation); // We want to include the force itself in the training process
-            allFormations.addAll(formation.getAllSubFormations());
+            trainCombatTeam(campaign, combatTeam, null);
+        }
+    }
 
-            for (Formation trainingFormation : allFormations) {
-                processTraining(campaign, trainingFormation);
-            }
+    /**
+     * Runs one training session for a combat team and every formation under it.
+     *
+     * @param campaign   the campaign the team belongs to
+     * @param combatTeam the combat team being trained
+     * @param terms      the off-contract training terms, or {@code null} for training on a contract
+     */
+    static void trainCombatTeam(Campaign campaign, CombatTeam combatTeam, @Nullable OffContractTraining.Terms terms) {
+        Formation formation = combatTeam.getFormation(campaign);
+        if (formation == null) {
+            return;
+        }
+
+        List<Formation> allFormations = new ArrayList<>();
+        allFormations.add(formation); // We want to include the force itself in the training process
+        allFormations.addAll(formation.getAllSubFormations());
+
+        for (Formation trainingFormation : allFormations) {
+            processTraining(campaign, trainingFormation, terms);
         }
     }
 
@@ -182,7 +199,8 @@ public class TrainingCombatTeams {
      * @param campaign  the {@link Campaign} managing the combat team and its associated personnel
      * @param formation the {@link Formation} undergoing training during this session
      */
-    private static void processTraining(final Campaign campaign, final Formation formation) {
+    private static void processTraining(final Campaign campaign, final Formation formation,
+          final @Nullable OffContractTraining.Terms terms) {
         // If the force is empty, we skip it
         Vector<UUID> units = formation.getUnits(); // We only want units in the direct force, not child forces
         if (units.isEmpty()) {
@@ -214,7 +232,7 @@ public class TrainingCombatTeams {
 
         ActionCheckResult actionCheckResult = performTrainingSkillCheck(campaign, commander, classSizeModifier);
 
-        performTraining(campaign, formation, commander, educatorSkills, actionCheckResult);
+        performTraining(campaign, formation, commander, educatorSkills, actionCheckResult, terms);
     }
 
     /**
@@ -242,6 +260,14 @@ public class TrainingCombatTeams {
      */
     private static void performTraining(Campaign campaign, Formation formation, Person commander,
           Map<String, Integer> educatorSkills, ActionCheckResult actionCheckResult) {
+        performTraining(campaign, formation, commander, educatorSkills, actionCheckResult, null);
+    }
+
+    private static void performTraining(Campaign campaign, Formation formation, Person commander,
+          Map<String, Integer> educatorSkills, ActionCheckResult actionCheckResult,
+          @Nullable OffContractTraining.Terms terms) {
+        boolean isOffContract = terms != null;
+        int skillCap = isOffContract ? terms.skillCap() : EXP_REGULAR;
         CampaignOptions campaignOptions = campaign.getCampaignOptions();
         boolean useReasoningXPChanges = campaignOptions.isUseTalentXpCostMultiplier();
         boolean isUseFatigue = campaignOptions.get(CampaignOption.USE_FATIGUE);
@@ -278,7 +304,7 @@ public class TrainingCombatTeams {
                     continue;
                 }
 
-                List<Skill> skillsBeingTrained = getSkillsBeingTrained(trainee, educatorSkills);
+                List<Skill> skillsBeingTrained = getSkillsBeingTrained(trainee, educatorSkills, skillCap);
 
                 if (educatorSkills.isEmpty() || skillsBeingTrained.isEmpty()) {
                     campaign.addReport(PERSONNEL, getFormattedTextAt(RESOURCE_BUNDLE, "notLearningAnything.text",
@@ -290,9 +316,19 @@ public class TrainingCombatTeams {
                     continue;
                 }
 
+                if (isOffContract && !OffContractTraining.payTrainingFee(campaign, trainee, terms.feePerTrainee())) {
+                    campaign.addReport(PERSONNEL, getFormattedTextAt(RESOURCE_BUNDLE,
+                          "offContractTrainingFeeUnpaid.text",
+                          trainee.getHyperlinkedFullTitle(),
+                          spanOpeningWithCustomColor(ReportingUtilities.getNegativeColor()),
+                          CLOSING_SPAN_TAG,
+                          terms.feePerTrainee().toAmountAndSymbolString()));
+                    continue;
+                }
+
                 String report = processTrainingTime(campaign, commander, trainee, skillsBeingTrained, actionCheckResult,
                       xpCostMultiplier, useReasoningXPChanges, campaign.getCampaignOptions().get(CampaignOption.PERSONNEL_LOG_SKILL_GAIN),
-                      campaign.getLocalDate());
+                      campaign.getLocalDate(), isOffContract);
 
                 campaign.getPlayerForce().getHumanResources().personUpdated(campaign, trainee);
 
@@ -353,7 +389,7 @@ public class TrainingCombatTeams {
      */
     private static String processTrainingTime(Campaign campaign, Person educator, Person trainee,
           List<Skill> skillsBeingTrained, ActionCheckResult actionCheckResult, double xpCostMultiplier,
-          boolean useReasoningXPChanges, boolean isLogSkillChange, LocalDate today) {
+          boolean useReasoningXPChanges, boolean isLogSkillChange, LocalDate today, boolean isOffContract) {
         if (isTrainingImpossible(skillsBeingTrained, actionCheckResult)) {
             return "";
         }
@@ -384,7 +420,13 @@ public class TrainingCombatTeams {
 
         boolean wasTrainingCompleted = isWasTrainingCompleted(baseCostToImprove, finalXPProgress);
 
-        if (wasTrainingCompleted) {
+        if (wasTrainingCompleted && !payForSkillIfDue(campaign, trainee, skillName, isOffContract)) {
+            return getFormattedTextAt(RESOURCE_BUNDLE, "offContractTrainingSkillUnpaid.text",
+                  trainee.getHyperlinkedFullTitle(),
+                  spanOpeningWithCustomColor(ReportingUtilities.getNegativeColor()),
+                  CLOSING_SPAN_TAG,
+                  skillName);
+        } else if (wasTrainingCompleted) {
             return processCompletedTraining(campaign, educator, trainee, isLogSkillChange, today, targetSkill,
                   baseCostToImprove, skillName, targetSkillLevel);
         } else {
@@ -488,6 +530,24 @@ public class TrainingCombatTeams {
     }
 
     /**
+     * Charges the skill price for an improvement made in off-contract training, using {@link SkillTrainingCosts}.
+     * Training on a contract stays free, as it always has been.
+     *
+     * @param campaign      the campaign whose funds pay for the training
+     * @param trainee       the person whose skill is improving
+     * @param skillName     the name of the skill being improved
+     * @param isOffContract whether the training happened between contracts
+     *
+     * @return {@code true} if the improvement may go ahead: it was free, on a contract, or has been paid for
+     */
+    static boolean payForSkillIfDue(Campaign campaign, Person trainee, String skillName, boolean isOffContract) {
+        if (!isOffContract) {
+            return true;
+        }
+        return SkillTrainingCosts.payForSkillImprovement(campaign, trainee, skillName);
+    }
+
+    /**
      * Determines whether a training session resulted in a completed skill improvement.
      *
      * <p>Training is considered complete when the remaining XP cost after applying progress is zero.</p>
@@ -566,6 +626,20 @@ public class TrainingCombatTeams {
      * @since 0.51.01.16
      */
     static List<Skill> getSkillsBeingTrained(Person trainee, Map<String, Integer> educatorSkills) {
+        return getSkillsBeingTrained(trainee, educatorSkills, EXP_REGULAR);
+    }
+
+    /**
+     * As {@link #getSkillsBeingTrained(Person, Map)}, with a different ceiling: a skill qualifies only while its
+     * experience level is below {@code skillCap}.
+     *
+     * @param trainee        the {@link Person} being trained
+     * @param educatorSkills the curriculum, as for {@link #getSkillsBeingTrained(Person, Map)}
+     * @param skillCap       the experience level trainees can reach, at most {@link SkillType#EXP_REGULAR}
+     *
+     * @return the trainee's {@link Skill}s that can be trained this session; empty if none qualify
+     */
+    static List<Skill> getSkillsBeingTrained(Person trainee, Map<String, Integer> educatorSkills, int skillCap) {
         List<Skill> skillsBeingTrained = new ArrayList<>();
         for (Map.Entry<String, Integer> educatorSkill : educatorSkills.entrySet()) {
             Skill traineeSkill = trainee.getSkill(educatorSkill.getKey());
@@ -573,9 +647,9 @@ public class TrainingCombatTeams {
                 continue;
             }
 
-            // Training Combat Teams can only train personnel up to Regular
+            // Training Combat Teams can only train personnel up to Regular, or less where the cap is lower
             int traineeExperienceLevel = traineeSkill.getExperienceLevel(null);
-            if (traineeExperienceLevel >= EXP_REGULAR) {
+            if (traineeExperienceLevel >= Math.min(skillCap, EXP_REGULAR)) {
                 continue;
             }
 

@@ -96,6 +96,11 @@ class BiographyOptionsModel {
     int childrenDropoutChance;
     boolean allAges;
     int militaryAcademyAccidents;
+    boolean offContractTraining;
+    int offContractTrainingFeeQuestionable;
+    int offContractTrainingFeeMinor;
+    int offContractTrainingFeeStandard;
+    int offContractTrainingFeeGreat;
     boolean useOriginFactionForNames;
     String factionNames;
     boolean assignPortraitOnRoleChange;
@@ -157,6 +162,11 @@ class BiographyOptionsModel {
         childrenDropoutChance = options.get(CampaignOption.CHILDREN_DROPOUT_CHANCE);
         allAges = options.get(CampaignOption.ALL_AGES);
         militaryAcademyAccidents = options.get(CampaignOption.MILITARY_ACADEMY_ACCIDENTS);
+        offContractTraining = options.get(CampaignOption.OFF_CONTRACT_TRAINING);
+        offContractTrainingFeeQuestionable = options.get(CampaignOption.OFF_CONTRACT_TRAINING_FEE_QUESTIONABLE);
+        offContractTrainingFeeMinor = options.get(CampaignOption.OFF_CONTRACT_TRAINING_FEE_MINOR);
+        offContractTrainingFeeStandard = options.get(CampaignOption.OFF_CONTRACT_TRAINING_FEE_STANDARD);
+        offContractTrainingFeeGreat = options.get(CampaignOption.OFF_CONTRACT_TRAINING_FEE_GREAT);
         useOriginFactionForNames = options.get(CampaignOption.USE_ORIGIN_FACTION_FOR_NAMES);
         factionNames = options.get(CampaignOption.NAME_GENERATOR_FACTION);
         assignPortraitOnRoleChange = options.get(CampaignOption.ASSIGN_PORTRAIT_ON_ROLE_CHANGE);
@@ -225,6 +235,11 @@ class BiographyOptionsModel {
         options.set(CampaignOption.CHILDREN_DROPOUT_CHANCE, childrenDropoutChance);
         options.set(CampaignOption.ALL_AGES, allAges);
         options.set(CampaignOption.MILITARY_ACADEMY_ACCIDENTS, militaryAcademyAccidents);
+        options.set(CampaignOption.OFF_CONTRACT_TRAINING, offContractTraining);
+        options.set(CampaignOption.OFF_CONTRACT_TRAINING_FEE_QUESTIONABLE, offContractTrainingFeeQuestionable);
+        options.set(CampaignOption.OFF_CONTRACT_TRAINING_FEE_MINOR, offContractTrainingFeeMinor);
+        options.set(CampaignOption.OFF_CONTRACT_TRAINING_FEE_STANDARD, offContractTrainingFeeStandard);
+        options.set(CampaignOption.OFF_CONTRACT_TRAINING_FEE_GREAT, offContractTrainingFeeGreat);
         options.set(CampaignOption.USE_ORIGIN_FACTION_FOR_NAMES, useOriginFactionForNames);
         options.set(CampaignOption.ASSIGN_PORTRAIT_ON_ROLE_CHANGE, assignPortraitOnRoleChange);
         options.set(CampaignOption.ALLOW_DUPLICATE_PORTRAITS, allowDuplicatePortraits);

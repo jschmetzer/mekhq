@@ -87,6 +87,16 @@ class EducationPage {
     private JCheckBox chkEnableBonuses;
     private JLabel lblFacultyXpMultiplier;
     private JSpinner spnFacultyXpMultiplier;
+    private JPanel pnlOffContractTraining;
+    private JCheckBox chkOffContractTraining;
+    private JLabel lblOffContractTrainingFeeQuestionable;
+    private JSpinner spnOffContractTrainingFeeQuestionable;
+    private JLabel lblOffContractTrainingFeeMinor;
+    private JSpinner spnOffContractTrainingFeeMinor;
+    private JLabel lblOffContractTrainingFeeStandard;
+    private JSpinner spnOffContractTrainingFeeStandard;
+    private JLabel lblOffContractTrainingFeeGreat;
+    private JSpinner spnOffContractTrainingFeeGreat;
     private JPanel pnlDropoutChance;
     private JLabel lblAdultDropoutChance;
     private JSpinner spnAdultDropoutChance;
@@ -148,6 +158,7 @@ class EducationPage {
         pnlXpAndSkillBonuses = createXpAndSkillBonusesPanel();
         pnlDropoutChance = createDropoutChancePanel();
         pnlAccidentsAndEvents = createAccidentsAndEventsPanel();
+        pnlOffContractTraining = createOffContractTrainingPanel();
         JPanel panel = CampaignOptionsPagePanel.builder("EducationPage", "EducationPage", imageAddress)
             .header(educationHeader)
             .quote("educationPage")
@@ -156,6 +167,8 @@ class EducationPage {
             .section("lblXpAndSkillBonusesPanel.text", "lblXpAndSkillBonusesPanel.summary", pnlXpAndSkillBonuses)
             .section("lblDropoutChancePanel.text", "lblDropoutChancePanel.summary", pnlDropoutChance)
             .section("lblAccidentsAndEventsPanel.text", "lblAccidentsAndEventsPanel.summary", pnlAccidentsAndEvents)
+            .section("lblOffContractTrainingPanel.text", "lblOffContractTrainingPanel.summary",
+                  pnlOffContractTraining)
             .build();
 
         created = true;
@@ -314,6 +327,53 @@ class EducationPage {
     }
 
     /**
+     * Creates the panel for training combat teams between contracts: whether they train, and the facility fee per
+     * trainee per session at each grade of hiring hall.
+     *
+     * @return the off-contract training panel
+     */
+    private @Nonnull JPanel createOffContractTrainingPanel() {
+        chkOffContractTraining = new CampaignOptionsCheckBox("OffContractTraining",
+              getMetadata(new Version("0.51.01.16")));
+        chkOffContractTraining.addMouseListener(createTipPanelUpdater("OffContractTraining"));
+        lblOffContractTrainingFeeQuestionable = new CampaignOptionsLabel("OffContractTrainingFeeQuestionable",
+              getMetadata(new Version("0.51.01.16")));
+        lblOffContractTrainingFeeQuestionable.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeQuestionable"));
+        spnOffContractTrainingFeeQuestionable = new CampaignOptionsSpinner("OffContractTrainingFeeQuestionable", 0, 0, 10_000_000,
+              1_000);
+        spnOffContractTrainingFeeQuestionable.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeQuestionable"));
+        lblOffContractTrainingFeeMinor = new CampaignOptionsLabel("OffContractTrainingFeeMinor",
+              getMetadata(new Version("0.51.01.16")));
+        lblOffContractTrainingFeeMinor.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeMinor"));
+        spnOffContractTrainingFeeMinor = new CampaignOptionsSpinner("OffContractTrainingFeeMinor", 0, 0, 10_000_000,
+              1_000);
+        spnOffContractTrainingFeeMinor.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeMinor"));
+        lblOffContractTrainingFeeStandard = new CampaignOptionsLabel("OffContractTrainingFeeStandard",
+              getMetadata(new Version("0.51.01.16")));
+        lblOffContractTrainingFeeStandard.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeStandard"));
+        spnOffContractTrainingFeeStandard = new CampaignOptionsSpinner("OffContractTrainingFeeStandard", 0, 0, 10_000_000,
+              1_000);
+        spnOffContractTrainingFeeStandard.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeStandard"));
+        lblOffContractTrainingFeeGreat = new CampaignOptionsLabel("OffContractTrainingFeeGreat",
+              getMetadata(new Version("0.51.01.16")));
+        lblOffContractTrainingFeeGreat.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeGreat"));
+        spnOffContractTrainingFeeGreat = new CampaignOptionsSpinner("OffContractTrainingFeeGreat", 0, 0, 10_000_000,
+              1_000);
+        spnOffContractTrainingFeeGreat.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeGreat"));
+
+        final SettingsFormPanel panel = new SettingsFormPanel("OffContractTrainingPanel",
+              LABEL_COLUMN_WIDTH,
+              CONTROL_COLUMN_WIDTH);
+        panel.addCheckBox(chkOffContractTraining);
+        panel.addRow(lblOffContractTrainingFeeQuestionable, spnOffContractTrainingFeeQuestionable);
+        panel.addRow(lblOffContractTrainingFeeMinor, spnOffContractTrainingFeeMinor);
+        panel.addRow(lblOffContractTrainingFeeStandard, spnOffContractTrainingFeeStandard);
+        panel.addRow(lblOffContractTrainingFeeGreat, spnOffContractTrainingFeeGreat);
+
+        return panel;
+    }
+
+    /**
      * Copies education values from the shared model into this page's controls. This is a no-op until the page has been
      * built.
      *
@@ -340,6 +400,11 @@ class EducationPage {
         spnChildrenDropoutChance.setValue(model.childrenDropoutChance);
         chkAllAges.setSelected(model.allAges);
         spnMilitaryAcademyAccidents.setValue(model.militaryAcademyAccidents);
+        chkOffContractTraining.setSelected(model.offContractTraining);
+        spnOffContractTrainingFeeQuestionable.setValue(model.offContractTrainingFeeQuestionable);
+        spnOffContractTrainingFeeMinor.setValue(model.offContractTrainingFeeMinor);
+        spnOffContractTrainingFeeStandard.setValue(model.offContractTrainingFeeStandard);
+        spnOffContractTrainingFeeGreat.setValue(model.offContractTrainingFeeGreat);
     }
 
     /**
@@ -369,5 +434,10 @@ class EducationPage {
         model.childrenDropoutChance = (int) spnChildrenDropoutChance.getValue();
         model.allAges = chkAllAges.isSelected();
         model.militaryAcademyAccidents = (int) spnMilitaryAcademyAccidents.getValue();
+        model.offContractTraining = chkOffContractTraining.isSelected();
+        model.offContractTrainingFeeQuestionable = (int) spnOffContractTrainingFeeQuestionable.getValue();
+        model.offContractTrainingFeeMinor = (int) spnOffContractTrainingFeeMinor.getValue();
+        model.offContractTrainingFeeStandard = (int) spnOffContractTrainingFeeStandard.getValue();
+        model.offContractTrainingFeeGreat = (int) spnOffContractTrainingFeeGreat.getValue();
     }
 }
