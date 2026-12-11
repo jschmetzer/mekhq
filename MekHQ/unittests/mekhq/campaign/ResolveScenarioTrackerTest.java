@@ -56,10 +56,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.Vector;
 
 import megamek.client.IClient;
+import megamek.common.OffBoardDirection;
 import megamek.common.Player;
 import megamek.common.battleArmor.BattleArmor;
 import megamek.common.compute.Compute;
@@ -84,6 +86,9 @@ import mekhq.campaign.finances.enums.TransactionType;
 import mekhq.campaign.force.Formation;
 import mekhq.campaign.mission.contract.AbstractContract;
 import mekhq.campaign.mission.scenarios.Scenario;
+import mekhq.campaign.mission.scenarios.ScenarioObjective;
+import mekhq.campaign.mission.scenarios.ScenarioObjective.ObjectiveCriterion;
+import mekhq.campaign.mission.scenarios.ScenarioObjectiveProcessor;
 import mekhq.campaign.personnel.Person;
 import mekhq.campaign.personnel.enums.PersonnelRole;
 import mekhq.campaign.randomEvents.prisoners.PrisonerCaptureStyle;
@@ -919,4 +924,68 @@ class ResolveScenarioTrackerTest {
     }
 
     // endregion SIMULATED_DAMAGE prisoner capture
+
+    // region Enemy units that fled the battlefield
+
+    /**
+     * Puts one enemy unit in the results as having fled off the given edge, the way MegaMek reports a unit that
+     * retreated from the map.
+     */
+    private Entity enemyThatFled(OffBoardDirection edge) {
+        Entity fled = createEnemyEntity("Locust LCT-1V");
+        fled.setRetreatedDirection(edge);
+        fled.setRemovalCondition(IEntityRemovalConditions.REMOVE_IN_RETREAT);
+        // Every call gets a fresh enumeration, as the real results do; the tracker reads this list more than once
+        when(victoryEvent.getRetreatedEntities()).thenAnswer(invocation -> Collections.enumeration(List.of(fled)));
+        return fled;
+    }
+
+    private ScenarioObjective objectiveAgainst(Entity enemy, ObjectiveCriterion criterion) {
+        ScenarioObjective objective = new ScenarioObjective();
+        objective.setObjectiveCriterion(criterion);
+        objective.addUnit(enemy.getExternalIdAsString());
+        return objective;
+    }
+
+    /**
+     * An enemy unit that fled is gone with its owner: it is not salvage, a wreck, or a kill, even when the player holds
+     * the field.
+     */
+    @Test
+    void enemyThatFledIsNeitherSalvageNorAKill() {
+        Entity fled = enemyThatFled(OffBoardDirection.WEST);
+
+        ResolveScenarioTracker tracker = createTracker();
+        tracker.processGame();
+
+        assertTrue(tracker.getPotentialSalvage().isEmpty(), "A fled enemy should not be offered as salvage");
+        assertTrue(tracker.devastatedEnemyUnits.isEmpty(), "A fled enemy should not count as devastated");
+        assertTrue(tracker.getKillCredits().isEmpty(), "Nobody should get a kill for a fled enemy");
+        assertTrue(tracker.getAllInvolvedUnits().containsValue(fled),
+              "The fled enemy should still be known to the scenario, so objectives can see it");
+    }
+
+    /**
+     * Driving an enemy off the map meets a "force withdrawal" objective but not a "destroy" objective.
+     */
+    @Test
+    void enemyThatFledCountsAsWithdrawnButNotDestroyed() {
+        Entity fled = enemyThatFled(OffBoardDirection.EAST);
+        ScenarioObjective forceWithdraw = objectiveAgainst(fled, ObjectiveCriterion.ForceWithdraw);
+        ScenarioObjective destroy = objectiveAgainst(fled, ObjectiveCriterion.Destroy);
+        when(scenario.getScenarioObjectives()).thenReturn(List.of(forceWithdraw, destroy));
+
+        ResolveScenarioTracker tracker = createTracker();
+        tracker.processGame();
+        ScenarioObjectiveProcessor processor = new ScenarioObjectiveProcessor();
+        processor.evaluateScenarioObjectives(tracker);
+
+        Map<ScenarioObjective, Set<String>> qualifying = processor.getQualifyingObjectiveUnits();
+        assertTrue(qualifying.get(forceWithdraw).contains(fled.getExternalIdAsString()),
+              "A fled enemy should count toward a force-withdrawal objective");
+        assertFalse(qualifying.get(destroy).contains(fled.getExternalIdAsString()),
+              "A fled enemy should not count toward a destroy objective");
+    }
+
+    // endregion Enemy units that fled the battlefield
 }
