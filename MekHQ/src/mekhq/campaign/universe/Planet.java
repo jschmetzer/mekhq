@@ -829,6 +829,14 @@ public class Planet {
         return Math.sqrt((getDistanceToJumpPoint() * 1000) / (StarUtil.G * acceleration)) / 43200;
     }
 
+    /**
+     * @return the average one-way light-speed delay for a radio signal between the planet and the jump point, in
+     *       minutes
+     */
+    public double getRadioDelayToJumpPoint() {
+        return getDistanceToJumpPoint() / StarUtil.C / 60;
+    }
+
     /** @return the average distance to the system's jump point in km */
     public double getDistanceToJumpPoint() {
         if (null == parentSystem) {

@@ -152,4 +152,16 @@ public class PlanetTest {
         assertTrue(first.getTimeToPlanet(second, 1.0) > 0.0);
         assertEquals(0.0, first.getTimeToPlanet(first, 1.0));
     }
+
+    @Test
+    void radioDelayToJumpPointMatchesTheTravelTimeAtOneG() {
+        PlanetarySystem system = mock(PlanetarySystem.class);
+        when(system.getStarDistanceToJumpPoint()).thenReturn(893_650_000.0);
+        Planet planet = new Planet("Test Planet");
+        planet.setParentSystem(system);
+
+        // A seven-day transit at 1 g covers about 897 million km, which light crosses in just under 50 minutes
+        assertEquals(7.0, planet.getTimeToJumpPoint(1.0), 0.01);
+        assertEquals(49.9, planet.getRadioDelayToJumpPoint(), 0.1);
+    }
 }

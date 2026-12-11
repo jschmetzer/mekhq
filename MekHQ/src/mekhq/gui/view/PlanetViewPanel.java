@@ -265,6 +265,7 @@ public class PlanetViewPanel extends JScrollablePanel {
             LocalDate currentDate = campaign.getLocalDate();
             addMetric(summary, metricIndex++, "summary.jumpPoint.text",
                   format("summary.jumpPoint.value", planet.getTimeToJumpPoint(1)), false);
+            addMetric(summary, metricIndex++, "summary.radioDelay.text", getRadioDelayText(planet), false);
             if (planet.getSourcedHPG(currentDate) != null) {
                 addMetric(summary, metricIndex++, "summary.hpg.text",
                     String.valueOf(planet.getSourcedHPG(currentDate).getValue()), false);
@@ -366,6 +367,7 @@ public class PlanetViewPanel extends JScrollablePanel {
         // Time to Jump point
         JLabel txtJumpPoint = new JLabel(Math.round(100 * planet.getTimeToJumpPoint(1)) / 100.0 + " days");
         section.addRow("lblJumpPoint1.text", txtJumpPoint);
+        section.addRow("lblRadioDelay.text", new JLabel(getRadioDelayText(planet)));
 
         // Year length
         if (null != planet.getSourcedYearLength()) {
@@ -772,6 +774,16 @@ public class PlanetViewPanel extends JScrollablePanel {
         constraints.fill = GridBagConstraints.HORIZONTAL;
         constraints.anchor = GridBagConstraints.NORTHWEST;
         return constraints;
+    }
+
+    /**
+     * @return the one-way radio delay between the planet and the jump point, in minutes, or in hours from two hours up
+     */
+    static String getRadioDelayText(Planet planet) {
+        double minutes = planet.getRadioDelayToJumpPoint();
+        return (minutes < 120)
+              ? format("radioDelay.minutes", minutes)
+              : format("radioDelay.hours", minutes / 60);
     }
 
     private static String format(String key, Object... arguments) {
