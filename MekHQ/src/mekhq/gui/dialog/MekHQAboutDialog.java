@@ -33,11 +33,11 @@
  */
 package mekhq.gui.dialog;
 
+import java.awt.Window;
+
 import megamek.Version;
 import megamek.client.ui.dialogs.AbstractAboutDialog;
 import mekhq.MHQConstants;
-
-import java.awt.Window;
 
 public class MekHQAboutDialog extends AbstractAboutDialog {
 
