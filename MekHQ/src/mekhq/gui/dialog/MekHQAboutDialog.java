@@ -33,6 +33,7 @@
  */
 package mekhq.gui.dialog;
 
+import megamek.Version;
 import megamek.client.ui.dialogs.AbstractAboutDialog;
 import mekhq.MHQConstants;
 
@@ -51,6 +52,13 @@ public class MekHQAboutDialog extends AbstractAboutDialog {
 
     @Override
     protected String currentVersion() {
-        return MHQConstants.VERSION.toString();
+        return getVersionWithBuildNotes();
+    }
+
+    /** @return the version, followed by this build's note in parentheses when {@code Version.properties} sets one */
+    public static String getVersionWithBuildNotes() {
+        return Version.hasBuildNotes()
+              ? MHQConstants.VERSION + " (" + Version.getBuildNotes() + ")"
+              : MHQConstants.VERSION.toString();
     }
 }

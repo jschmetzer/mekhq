@@ -419,21 +419,6 @@ public class MekHQ implements GameListener {
         Config.setSerialFilter(sanityInputFilter);
         MegaMek.setOriginProject(MHQConstants.PROJECT_NAME);
 
-        // Configure Sentry with defaults. Although the client defaults to enabled, the properties file is used to
-        // disable it and additional configuration can be done inside the sentry.properties file. The defaults for
-        // everything else is set here.
-        Sentry.init(options -> {
-            options.setEnableExternalConfiguration(true);
-            options.setDsn("https://a05b2064798e2b8d46ac620b4497a072@sentry.tapenvy.us/10");
-            options.setEnvironment("production");
-            options.setTracesSampleRate(1.0);
-            options.setProfilesSampleRate(1.0);
-            options.setEnableAppStartProfiling(true);
-            options.setDebug(true);
-            options.setServerName("MekHQClient");
-            options.setRelease(SuiteConstants.VERSION.toString());
-        });
-
         // First, create a global default exception handler
         Thread.setDefaultUncaughtExceptionHandler((thread, t) -> {
             final String name = t.getClass().getName();

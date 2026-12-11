@@ -77,6 +77,7 @@ import mekhq.gui.FileDialogs;
 import mekhq.gui.baseComponents.AbstractMHQPanel;
 import mekhq.gui.dialog.DataLoadingDialog;
 import mekhq.gui.dialog.MHQOptionsTreeDialog;
+import mekhq.gui.dialog.MekHQAboutDialog;
 import mekhq.gui.dialog.NewPlayerQuickstartDialog;
 import mekhq.gui.dialog.StoryArcSelectionDialog;
 
@@ -138,7 +139,7 @@ public class StartupScreenPanel extends AbstractMHQPanel {
         final JLabel lblVersion = new JLabel(String.format("%s %s %s",
               MHQConstants.PROJECT_NAME,
               resources.getString("Version.text"),
-              MHQConstants.VERSION), JLabel.CENTER);
+              MekHQAboutDialog.getVersionWithBuildNotes()), JLabel.CENTER);
         lblVersion.setPreferredSize(new Dimension(250, 15));
         if (!skinSpec.fontColors.isEmpty()) {
             lblVersion.setForeground(skinSpec.fontColors.getFirst());
