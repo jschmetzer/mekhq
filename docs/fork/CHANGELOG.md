@@ -1,0 +1,56 @@
+# Fork changelog
+
+Changes on the `personal` branches that are not in upstream's 0.51.01.16 release, newest first. Commit ids are short
+SHAs in the named repo. "Upstream PR" means the fix was taken from a MegaMek pull request before it shipped; the commit
+message records which one and whether it was open or merged at the time.
+
+## 2026-12-11
+
+### New recruits take up the campaign's rank system
+
+Anyone hired into the campaign is moved onto the campaign's rank system and keeps their rank level where that system
+has a rank there. Applicants from the personnel market were arriving with their home faction's ranks (often SLDF).
+Prisoners keep their own faction's ranks.
+
+- mekhq: `f50ac0f63d`
+- Tests: `RecruitRankSystemTest` (a hired recruit switches; a prisoner does not).
+
+### Enemy bots retreat when they are losing
+
+An enemy force that can see it is losing withdraws by one map edge instead of fighting to the last unit. Off by
+default; turn it on with **Campaign Options → StratCon → Enemy Forces Retreat When Losing**. Design, rules and test
+results: [bot-retreat.md](bot-retreat.md).
+
+- megamek: `b2ddd2d696` (decision, log only), `4c602b2258` (the retreat itself), `f7252ae4e3` (bot-vs-bot test tool
+  counted survivors after the board was cleared)
+- mekhq: `b81960f32a` (campaign option), `e0191d0f93` (tests that MekHQ scores fled enemies correctly)
+- mm-data: `65109b0ba6` (two lance-size test scenarios)
+
+### Fixes taken from upstream pull requests
+
+| Repo | Commit | Fix | Upstream PR |
+|---|---|---|---|
+| megamek | `a4850f8bac` | Meks with a destroyed gyro could flee the map | megamek 9942 |
+| megamek | `be1ed0898c` | A Mek with a destroyed gyro could walk on without losing turns | megamek 9939 |
+| megamek | `dee14c71f4` | Jumping with walk-on deployment could collapse the starting hex | megamek 9991 |
+| megamek | `459805e38e` | MASC and Supercharger failures rolled their effects before the Edge reroll | megamek 9952 |
+| megamek | `467dc89113` | Closing the Activate SPA window threw a NullPointerException | megamek 9949 |
+| megamek | `7cabe27134` | TacOps Backward Movement can be set under Core Rules | megamek 9739 |
+| mekhq | `5f1adb6d2a` | Bots come back when a mid-battle save is loaded | mekhq 11560 |
+| mekhq | `c45d4cb736` | Prisoner events crashed Advance Day when nobody could respond | mekhq 11581 |
+| mekhq | `3610e27125` | Wrong color tag in the cheat-death message | mekhq 11408 |
+
+### Radio delay to the jump point
+
+The planet view shows the one-way light-speed radio delay between the planet and its jump point. Display only.
+
+- mekhq: `5d73f0b299`
+
+### Personal build label, no upstream crash reporting
+
+Builds show "Personal Build" with the version and keep revision 16, so saves from the 0.51.01.16 release open. The
+Sentry crash reporting and the MegaMek team's reporting address are removed from all three programs.
+
+- mekhq: `30e6bf6357`, `f367bc6669` (import order)
+- megamek: `59315cf3ff`
+- megameklab: `5eb7d4b95`

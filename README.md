@@ -1,5 +1,7 @@
 # MekHQ
 
+> **Personal fork.** This is Jason Schmetzer's personal fork of the MegaMek suite; the `personal` branch carries its changes. See [About this fork](docs/fork/README.md) and the [fork changelog](docs/fork/CHANGELOG.md).
+
 ## Table of Contents
 
 1. [About](#about)
