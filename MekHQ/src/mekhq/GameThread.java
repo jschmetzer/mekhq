@@ -68,6 +68,7 @@ import megamek.common.util.AddBotUtil;
 import megamek.common.weapons.handlers.WeaponOrderHandler;
 import megamek.logging.MMLogger;
 import mekhq.campaign.Campaign;
+import mekhq.campaign.campaignOptions.CampaignOption;
 import mekhq.campaign.force.Formation;
 import mekhq.campaign.mission.scenarios.AtBDynamicScenarioFactory;
 import mekhq.campaign.mission.scenarios.BotForce;
@@ -188,6 +189,32 @@ class GameThread extends Thread implements CloseClientListener {
      *
      * @return a new list holding the same units in TO&amp;E order
      */
+    /**
+     * Returns the behavior a bot force plays this battle with. An enemy force retreats when it is losing if the
+     * campaign says so; allied forces always fight on. The setting goes on a copy, so the campaign's saved settings do
+     * not change.
+     *
+     * @param botForce                the bot force about to play
+     * @param isEnemyRetreatWhenLosing whether the campaign has enemy forces retreat when losing
+     *
+     * @return the behavior settings to give the bot
+     */
+    static BehaviorSettings battleBehaviorSettings(BotForce botForce, boolean isEnemyRetreatWhenLosing) {
+        BehaviorSettings settings = botForce.getBehaviorSettings();
+        // team 1 is the player's side
+        if (!isEnemyRetreatWhenLosing || (botForce.getTeam() == 1) || (settings == null)) {
+            return settings;
+        }
+        try {
+            BehaviorSettings battleSettings = settings.getCopy();
+            battleSettings.setRetreatWhenLosing(true);
+            return battleSettings;
+        } catch (PrincessException e) {
+            LOGGER.error("Could not copy the behavior of bot force {}; it fights on", botForce.getName(), e);
+            return settings;
+        }
+    }
+
     static List<Unit> inTOEOrder(List<Unit> units, Campaign campaign) {
         Map<UUID, Integer> toePositions = new HashMap<>();
         List<UUID> toeUnitIds = campaign.getPlayerForce().getAllUnitsInTheTOE(false);
@@ -302,7 +329,8 @@ class GameThread extends Thread implements CloseClientListener {
                         name += append;
                     }
                     Princess botClient = new Princess(name, client.getHost(), client.getPort());
-                    botClient.setBehaviorSettings(bf.getBehaviorSettings());
+                    botClient.setBehaviorSettings(battleBehaviorSettings(bf,
+                          campaign.getCampaignOptions().get(CampaignOption.ENEMY_RETREAT_WHEN_LOSING)));
                     try {
                         botClient.connect();
                         botClient.startPrecognition();

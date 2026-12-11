@@ -1169,6 +1169,8 @@ public final class CampaignOption<T> {
           of(Boolean.class, true, "autoConfigMunitions");
     public static final CampaignOption<AutoResolveMethod> AUTO_RESOLVE_METHOD =
           of(AutoResolveMethod.class, AutoResolveMethod.PRINCESS, "autoResolveMethod");
+    public static final CampaignOption<Boolean> ENEMY_RETREAT_WHEN_LOSING =
+          of(Boolean.class, false, "enemyRetreatWhenLosing");
     public static final CampaignOption<Boolean> AUTO_RESOLVE_VICTORY_CHANCE_ENABLED =
           of(Boolean.class, false, "autoResolveVictoryChanceEnabled");
     public static final CampaignOption<Integer> AUTO_RESOLVE_NUMBER_OF_SCENARIOS =

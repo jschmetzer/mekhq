@@ -91,6 +91,7 @@ class RulesetsOptionsModel {
     boolean useVerboseBidding;
     StratConSectorCountMethod stratConSectorCountMethod;
     boolean useStratConAlternateSectorTerrain;
+    boolean enemyRetreatWhenLosing;
     double stratConSectorSizeMultiplier;
 
     RulesetsOptionsModel(@Nonnull CampaignOptions options) {
@@ -143,6 +144,7 @@ class RulesetsOptionsModel {
         useVerboseBidding = options.get(CampaignOption.USE_VERBOSE_BIDDING);
         stratConSectorCountMethod = options.get(CampaignOption.STRAT_CON_SECTOR_COUNT_METHOD);
         useStratConAlternateSectorTerrain = options.get(CampaignOption.USE_STRAT_CON_ALTERNATE_SECTOR_TERRAIN);
+        enemyRetreatWhenLosing = options.get(CampaignOption.ENEMY_RETREAT_WHEN_LOSING);
         stratConSectorSizeMultiplier = options.get(CampaignOption.STRAT_CON_SECTOR_SIZE_MULTIPLIER);
     }
 
@@ -196,6 +198,7 @@ class RulesetsOptionsModel {
         options.set(CampaignOption.USE_VERBOSE_BIDDING, useVerboseBidding);
         options.set(CampaignOption.STRAT_CON_SECTOR_COUNT_METHOD, stratConSectorCountMethod);
         options.set(CampaignOption.USE_STRAT_CON_ALTERNATE_SECTOR_TERRAIN, useStratConAlternateSectorTerrain);
+        options.set(CampaignOption.ENEMY_RETREAT_WHEN_LOSING, enemyRetreatWhenLosing);
         options.set(CampaignOption.STRAT_CON_SECTOR_SIZE_MULTIPLIER, stratConSectorSizeMultiplier);
     }
 }

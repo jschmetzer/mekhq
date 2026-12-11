@@ -176,6 +176,7 @@ class StratConPage {
     private JLabel lblStratConSectorCountMethod;
     private MMComboBox<StratConSectorCountMethod> comboStratConSectorCountMethod;
     private JCheckBox chkUseStratConAlternateSectorTerrain;
+    private JCheckBox chkEnemyRetreatWhenLosing;
     private JLabel lblStratConSectorSizeMultiplier;
     private JSpinner spnStratConSectorSizeMultiplier;
     private JLabel lblFacilityDensity;
@@ -346,6 +347,9 @@ class StratConPage {
         chkUseStratConAlternateSectorTerrain = new CampaignOptionsCheckBox("UseStratConAlternateSectorTerrain",
               getMetadata(new Version("0.51.01.1")));
         chkUseStratConAlternateSectorTerrain.addMouseListener(createTipPanelUpdater("UseStratConAlternateSectorTerrain"));
+        chkEnemyRetreatWhenLosing = new CampaignOptionsCheckBox("EnemyRetreatWhenLosing",
+              getMetadata(new Version("0.51.01.16")));
+        chkEnemyRetreatWhenLosing.addMouseListener(createTipPanelUpdater("EnemyRetreatWhenLosing"));
         lblStratConSectorSizeMultiplier = new CampaignOptionsLabel("StratConSectorSizeMultiplier",
               getMetadata(new Version("0.51.01.1")));
         spnStratConSectorSizeMultiplier = new CampaignOptionsSpinner("StratConSectorSizeMultiplier", 1.0, 0.25, 2.0,
@@ -549,7 +553,8 @@ class StratConPage {
               chkNoSeedForces,
               chkUseGenericBattleValue,
               chkUseVerboseBidding,
-              chkUseStratConAlternateSectorTerrain);
+              chkUseStratConAlternateSectorTerrain,
+              chkEnemyRetreatWhenLosing);
         panel.addRow(lblStratConSectorCountMethod, comboStratConSectorCountMethod);
         panel.addRow(lblStratConSectorSizeMultiplier, spnStratConSectorSizeMultiplier);
         panel.addRow(lblFacilityDensity, spnFacilityDensity);
@@ -702,6 +707,7 @@ class StratConPage {
         chkUseVerboseBidding.setSelected(model.useVerboseBidding);
         comboStratConSectorCountMethod.setSelectedItem(model.stratConSectorCountMethod);
         chkUseStratConAlternateSectorTerrain.setSelected(model.useStratConAlternateSectorTerrain);
+        chkEnemyRetreatWhenLosing.setSelected(model.enemyRetreatWhenLosing);
         spnStratConSectorSizeMultiplier.setValue(model.stratConSectorSizeMultiplier);
         spnFacilityDensity.setValue(model.facilityDensity);
     }
@@ -765,6 +771,7 @@ class StratConPage {
         model.useVerboseBidding = chkUseVerboseBidding.isSelected();
         model.stratConSectorCountMethod = comboStratConSectorCountMethod.getSelectedItem();
         model.useStratConAlternateSectorTerrain = chkUseStratConAlternateSectorTerrain.isSelected();
+        model.enemyRetreatWhenLosing = chkEnemyRetreatWhenLosing.isSelected();
         model.stratConSectorSizeMultiplier = (double) spnStratConSectorSizeMultiplier.getValue();
         model.facilityDensity = (double) spnFacilityDensity.getValue();
     }

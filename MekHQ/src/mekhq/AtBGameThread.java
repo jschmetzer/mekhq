@@ -67,6 +67,7 @@ import megamek.common.units.Infantry;
 import megamek.common.units.UnitType;
 import megamek.logging.MMLogger;
 import mekhq.campaign.Campaign;
+import mekhq.campaign.campaignOptions.CampaignOption;
 import mekhq.campaign.digitalGM.stratCon.gm.StratConGMs;
 import mekhq.campaign.enums.CampaignTransportType;
 import mekhq.campaign.force.CombatTeam;
@@ -360,7 +361,8 @@ public class AtBGameThread extends GameThread {
                         name += append;
                     }
                     Princess botClient = new Princess(name, client.getHost(), client.getPort());
-                    botClient.setBehaviorSettings(bf.getBehaviorSettings());
+                    botClient.setBehaviorSettings(battleBehaviorSettings(bf,
+                          app.getCampaign().getCampaignOptions().get(CampaignOption.ENEMY_RETREAT_WHEN_LOSING)));
                     botClients.add(botClient);
                     botName.add(name);
 

@@ -33,8 +33,10 @@
 package mekhq;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static testUtilities.MHQTestUtilities.mockCampaign;
@@ -46,6 +48,7 @@ import megamek.client.Client;
 import megamek.client.bot.princess.BehaviorSettings;
 import mekhq.campaign.Campaign;
 import mekhq.campaign.force.Formation;
+import mekhq.campaign.mission.scenarios.BotForce;
 import mekhq.campaign.mission.scenarios.Scenario;
 import mekhq.campaign.unit.Unit;
 import org.junit.jupiter.api.Test;
@@ -132,5 +135,31 @@ class GameThreadTest {
               mock(Scenario.class));
 
         assertNull(gameThread.autoResolveBehaviorSettings);
+    }
+
+    private static BotForce botForce(int team) {
+        BotForce botForce = new BotForce();
+        botForce.setTeam(team);
+        botForce.setBehaviorSettings(new BehaviorSettings());
+        return botForce;
+    }
+
+    @Test
+    void enemyBotsRetreatWhenLosingIfTheCampaignSaysSo() {
+        BotForce enemy = botForce(2);
+
+        assertTrue(GameThread.battleBehaviorSettings(enemy, true).isRetreatWhenLosing());
+        // the campaign's own copy, which is saved, is left alone
+        assertFalse(enemy.getBehaviorSettings().isRetreatWhenLosing());
+    }
+
+    @Test
+    void alliedBotsFightOn() {
+        assertFalse(GameThread.battleBehaviorSettings(botForce(1), true).isRetreatWhenLosing());
+    }
+
+    @Test
+    void enemyBotsFightOnWithTheOptionOff() {
+        assertFalse(GameThread.battleBehaviorSettings(botForce(2), false).isRetreatWhenLosing());
     }
 }
