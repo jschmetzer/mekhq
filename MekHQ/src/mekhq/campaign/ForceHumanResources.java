@@ -105,6 +105,8 @@ import mekhq.campaign.personnel.medical.advancedMedical.InjuryTypes;
 import mekhq.campaign.personnel.procreation.AbstractProcreation;
 import mekhq.campaign.personnel.quartermaster.ArmorKitIssuer;
 import mekhq.campaign.personnel.quartermaster.EquipmentKitIssuer;
+import mekhq.campaign.personnel.ranks.RankSystem;
+import mekhq.campaign.personnel.ranks.RankValidator;
 import mekhq.campaign.personnel.skills.RandomSkillPreferences;
 import mekhq.campaign.personnel.skills.Skill;
 import mekhq.campaign.personnel.skills.SkillModifierData;
@@ -2701,6 +2703,20 @@ public class ForceHumanResources {
     }
 
     /**
+     * Moves a newly hired person onto the campaign's rank system, keeping their rank level where the campaign's
+     * system has a rank there. Applicants and generated personnel can arrive with their home faction's ranks.
+     *
+     * @param campaign the campaign the person is joining
+     * @param person   the person being hired
+     */
+    private static void useCampaignRankSystem(Campaign campaign, Person person) {
+        RankSystem campaignRankSystem = campaign.getPlayerForce().getRankSystem();
+        if ((campaignRankSystem != null) && !campaignRankSystem.equals(person.getRankSystem())) {
+            person.setRankSystem(new RankValidator(), campaignRankSystem);
+        }
+    }
+
+    /**
      * Recruits a person into the campaign roster.
      *
      * @param campaign                    the campaign
@@ -2752,6 +2768,10 @@ public class ForceHumanResources {
             person.setJoinedCampaign(currentDay);
             personnel.put(person.getId(), person);
             person.setParent(campaign.getPlayerForce().getPersonnel());
+
+            if (prisonerStatus.isFree()) {
+                useCampaignRankSystem(campaign, person);
+            }
 
             if (!bypassSimulateRelationships && campaign.getCampaignOptions().get(CampaignOption.USE_SIMULATED_RELATIONSHIPS)) {
                 if ((prisonerStatus.isFree()) &&
