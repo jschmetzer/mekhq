@@ -6,6 +6,15 @@ message records which one and whether it was open or merged at the time.
 
 ## 2026-12-11
 
+### Training teams keep training between contracts
+
+Combat teams assigned to Training keep training while the unit is idle on a planet with a hiring hall: less often than
+on a contract, capped at Green or Regular by the hall, for a facility fee per trainee. Off by default; turn it on with
+**Campaign Options → Education → Off-Contract Training**. Design and rules: [off-contract-training.md](off-contract-training.md).
+
+- mekhq: `a3069baa77`
+- Tests: `OffContractTrainingTest`.
+
 ### New recruits take up the campaign's rank system
 
 Anyone hired into the campaign is moved onto the campaign's rank system and keeps their rank level where that system

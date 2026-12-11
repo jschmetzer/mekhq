@@ -17,6 +17,7 @@ development can continue for personal use as upstream work slows. Nothing here i
 - Other branches (`master`/`main`, `stable`, older feature branches) mirror upstream or are kept for history.
 - Larger features get a design note in this folder:
   - [bot-retreat.md](bot-retreat.md): enemy bots withdraw when they are losing.
+  - [off-contract-training.md](off-contract-training.md): training teams keep training between contracts.
 
 ## How it relates to upstream
 
