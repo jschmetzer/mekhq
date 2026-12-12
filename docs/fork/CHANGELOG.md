@@ -6,6 +6,13 @@ message records which one and whether it was open or merged at the time.
 
 ## 2026-12-11
 
+### Trainer professions use the skills they teach
+
+Mek Range Instructor is now judged on Gunnery/Mek and Training (was Leadership). Astech Trainer is now judged on
+Astech and Training (was Tech/Mek). Both role descriptions are about teaching.
+
+- mekhq: `86b9a25e94`
+
 ### Training Battalion v3 academy set
 
 A custom set of unit-run academies (15 schools, pre-16 through Officer School) for training the unit's own people.
