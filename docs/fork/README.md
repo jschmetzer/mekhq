@@ -18,6 +18,8 @@ development can continue for personal use as upstream work slows. Nothing here i
 - Larger features get a design note in this folder:
   - [bot-retreat.md](bot-retreat.md): enemy bots withdraw when they are losing.
   - [off-contract-training.md](off-contract-training.md): training teams keep training between contracts.
+  - [training-battalion-v3.md](training-battalion-v3.md): the Training Battalion v3 academy set (data file in
+    [academies/](academies/)).
 
 ## How it relates to upstream
 

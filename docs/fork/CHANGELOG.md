@@ -6,6 +6,16 @@ message records which one and whether it was open or merged at the time.
 
 ## 2026-12-11
 
+### Training Battalion v3 academy set
+
+A custom set of unit-run academies (15 schools, pre-16 through Officer School) for training the unit's own people.
+Post-16 schools take anyone 16 or older and teach to Green; tech courses teach the full specialist tech skill set, so
+graduates can do every repair a hired tech can. It's a data file, not code: copy
+[academies/Training Battalion v3.xml](<academies/Training Battalion v3.xml>) into the install's
+`userdata/data/universe/academies/` folder. Design and course list: [training-battalion-v3.md](training-battalion-v3.md).
+
+- Checked by loading it through MekHQ's academy loader: all 15 academies load and every course skill is recognized.
+
 ### Training teams keep training between contracts
 
 Combat teams assigned to Training keep training while the unit is idle on a planet with a hiring hall: less often than

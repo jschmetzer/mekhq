@@ -1,0 +1,382 @@
+<?xml version="1.0"?>
+<!--
+# Training Battalion v3 - custom unit academies for a mercenary training pipeline.
+# Replaces Training Battalion v2.xml (2026-06-08).
+# Design notes: ~/Desktop/Games/2026-12-11-training-battalion-v3-design.md
+#
+# Post-16 academies: minimum age 16, no education gating, graduates taught to Green
+# (educationLevelMax Early Childhood + baseAcademicSkillLevel 1). Curriculum names use the
+# spellings Academy.skillParser accepts. Tech courses teach the role's full specialist
+# tech skill bundle, because a tech missing a part's specialist skill can't repair it.
+#
+# MegaMek Data (C) 2025-2026 by The MegaMek Team is licensed under CC BY-NC-SA 4.0.
+-->
+<academies>
+
+    <!-- Pre-16 (from v2; renamed skills updated) -->
+
+    <academy>
+        <name>Unit Creche</name>
+        <isPrepSchool>true</isPrepSchool>
+        <description>A unit creche serves as a communal living and training space for the youngest children of mercenaries. While the creche fosters a strong sense of community, it fails to provide the level of education afforded to more formal settings.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>15000</tuition>
+        <ageMax>3</ageMax>
+        <durationDays>10</durationDays>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <facultySkill>12</facultySkill>
+        <qualification>Daycare</qualification>
+        <curriculum>None</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Home Schooling</name>
+        <isPrepSchool>true</isPrepSchool>
+        <description>Home schooling often occurs in mercenary companies posted to remote or frontier regions where formal educational facilities are scarce. The company provides a basic education using a mix of digital resources and practical skills training.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>35000</tuition>
+        <durationDays>10</durationDays>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <facultySkill>12</facultySkill>
+        <ageMin>3</ageMin>
+        <ageMax>10</ageMax>
+        <qualification>Basic Education</qualification>
+        <curriculum>XP</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Apprenticeship</name>
+        <isMilitary>true</isMilitary>
+        <isPrepSchool>true</isPrepSchool>
+        <description>An apprenticeship is a hands-on training program where young recruits learn from experienced personnel. Apprentices start with basic skills and gradually take on more responsibilities. This mentorship-based training emphasizes practical experience, but lacks any formal qualifications. Furthermore, apprenticing to an active military unit has its dangers.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>30000</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <facultySkill>9</facultySkill>
+        <ageMin>10</ageMin>
+        <ageMax>16</ageMax>
+        <qualification>MechWarrior Apprenticeship</qualification>
+        <curriculum>Gunnery/Mek, Piloting/Mek</curriculum>
+        <qualificationStartYear>2439</qualificationStartYear>
+        <qualification>Mechanized Apprenticeship</qualification>
+        <curriculum>Gunnery/Vehicle, Piloting/Ground Vehicle</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Aerospace Apprenticeship</qualification>
+        <curriculum>Gunnery/Aerospace, Piloting/Aerospace</curriculum>
+        <qualificationStartYear>2314</qualificationStartYear>
+        <qualification>Black Naval Apprenticeship</qualification>
+        <curriculum>Gunnery/Spacecraft, Piloting/Spacecraft</curriculum>
+        <qualificationStartYear>2455</qualificationStartYear>
+        <qualification>Infantry Apprenticeship</qualification>
+        <curriculum>Small Arms, Anti-Mek</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>MekTech Apprenticeship</qualification>
+        <curriculum>Astech, Tech/Mek, Tech/Myomer, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2439</qualificationStartYear>
+        <qualification>Mechanic Apprenticeship</qualification>
+        <curriculum>Astech, Tech/Vehicle, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>AeroTek Apprenticeship</qualification>
+        <curriculum>Astech, Tech/Aerospace, Tech/Aeronautics, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2314</qualificationStartYear>
+        <qualification>Battle Armor Technician Apprenticeship</qualification>
+        <curriculum>Astech, Tech/BattleArmor, Tech/Myomer, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>3050</qualificationStartYear>
+        <qualification>Black Naval Tech Apprenticeship</qualification>
+        <curriculum>Astech, Tech/Vessel, Tech/Aeronautics, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2470</qualificationStartYear>
+        <qualification>Administrative Apprenticeship</qualification>
+        <curriculum>Administration, Negotiation, Appraisal</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Medical Apprenticeship</qualification>
+        <curriculum>MedTech, Surgery/Any, Administration</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <!-- Post-16 (all ageMin 16) -->
+
+    <academy>
+        <name>Basic Training</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>Universal military entry course. Senior NCOs instruct recruits in marksmanship, fitness, discipline, and the unit's standing operating procedures. Graduates are ready for assignment or follow-on A-School.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>90</durationDays>
+        <facultySkill>8</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Recruit</qualification>
+        <curriculum>Small Arms</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Infantry A-School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>Advanced infantry training for graduates of Basic. Trainees specialize as light infantry, anti-Mek hunters, or battle armor troopers under instruction from branch specialists.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>90</durationDays>
+        <facultySkill>9</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Light Infantry</qualification>
+        <curriculum>Small Arms</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Anti-Mek Infantry</qualification>
+        <curriculum>Small Arms, Anti-Mek</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Battle Armor Trooper</qualification>
+        <curriculum>Gunnery/BattleArmor, Anti-Mek</curriculum>
+        <qualificationStartYear>3050</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Vehicle A-School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>Ground vehicle crew training. Trainees learn to operate and fight from light and medium combat vehicles under instruction from veteran tankers.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>90</durationDays>
+        <facultySkill>9</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Vehicle Crewman</qualification>
+        <curriculum>Piloting/Ground Vehicle, Gunnery/Vehicle</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Aviation A-School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>Rotary and fixed-wing aviation course. Trainees specialize as VTOL crews or conventional aircraft pilots, learning airframe operation, gunnery, and ground-support tactics.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>120</durationDays>
+        <facultySkill>9</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>VTOL Crew</qualification>
+        <curriculum>Piloting/VTOL, Gunnery/Vehicle</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Conventional Pilot</qualification>
+        <curriculum>Piloting/Aircraft, Gunnery/Aircraft</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Mek A-School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>The unit's BattleMech pilot pipeline. Veteran MechWarriors instruct trainees in simulator runs, gunnery ranges, and graduating field exercises in operational chassis.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>180</durationDays>
+        <facultySkill>10</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>MekWarrior</qualification>
+        <curriculum>Piloting/Mek, Gunnery/Mek</curriculum>
+        <qualificationStartYear>2439</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Aerospace A-School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>Aerospace pilot course. The unit's senior aerospace cadre instructs trainees in atmospheric and orbital flight, dogfighting, and ground-attack runs.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>180</durationDays>
+        <facultySkill>10</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Aerospace Pilot</qualification>
+        <curriculum>Piloting/Aerospace, Gunnery/Aerospace</curriculum>
+        <qualificationStartYear>2314</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Spacecraft A-School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>The unit's shipboard school for its DropShip and JumpShip crews. Senior spacers teach small craft and DropShip handling, ship-mounted gunnery, the engineering watch that keeps a vessel flying, and the hyperspace navigation that gets it to the next jump point.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>180</durationDays>
+        <facultySkill>10</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Vessel Pilot</qualification>
+        <curriculum>Piloting/Spacecraft</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Vessel Gunner</qualification>
+        <curriculum>Gunnery/Spacecraft</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Vessel Crew</qualification>
+        <curriculum>Tech/Vessel, Tech/Aeronautics, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2470</qualificationStartYear>
+        <qualification>Navigator</qualification>
+        <curriculum>Hyperspace Navigation</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Tech School</name>
+        <type>College</type>
+        <isMilitary>true</isMilitary>
+        <description>The unit's technical pipeline. Astechs learn the trade on the bay floor; technicians are taught every system on their machines, from myomer and power plants to sensors, armor and weapons, so a graduate can work any repair a hired tech can. Coursework includes the administrative discipline of running a tech bay.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>180</durationDays>
+        <facultySkill>10</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Astech</qualification>
+        <curriculum>Astech</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Mek Technician</qualification>
+        <curriculum>Tech/Mek, Tech/Myomer, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2439</qualificationStartYear>
+        <qualification>Vehicle Mechanic</qualification>
+        <curriculum>Tech/Vehicle, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Aero Technician</qualification>
+        <curriculum>Tech/Aerospace, Tech/Aeronautics, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2314</qualificationStartYear>
+        <qualification>BA Technician</qualification>
+        <curriculum>Tech/BattleArmor, Tech/Myomer, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>3050</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Medical School</name>
+        <type>College</type>
+        <isMilitary>true</isMilitary>
+        <description>The unit's medical school, run by its senior surgeons. Doctors are trained in surgery and in running an infirmary; medics in field care. Experienced healers can return for trauma and prosthetics work, where cybernetic replacements are fitted and maintained.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>180</durationDays>
+        <facultySkill>10</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Doctor</qualification>
+        <curriculum>Surgery/Any, Administration</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Medic</qualification>
+        <curriculum>MedTech</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Trauma and Prosthetics</qualification>
+        <curriculum>MedTech, Tech/Cybernetics</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>NCO School</name>
+        <type>NCO Academy</type>
+        <isMilitary>true</isMilitary>
+        <description>Promotion-track course for enlisted personnel selected for non-commissioned leadership. Senior NCOs and warrant officers instruct candidates in small-unit tactics, leading from the front, and training the next generation of recruits.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>90</durationDays>
+        <facultySkill>10</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Non-Commissioned Officer</qualification>
+        <curriculum>Leadership, Tactics, Training</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Staff School</name>
+        <type>NCO Academy</type>
+        <isMilitary>true</isMilitary>
+        <description>The unit's staff college. Administrators learn to keep the unit's books, contracts and records; operations and intelligence staff learn to plan and to read the enemy; and section heads from every department learn to lead the people under them.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>120</durationDays>
+        <facultySkill>10</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Administrator</qualification>
+        <curriculum>Administration, Negotiation</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Operations Staff (S3)</qualification>
+        <curriculum>Tactics, Training</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Intelligence Staff (S2)</qualification>
+        <curriculum>Strategy, Sensor Operations</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Department Head</qualification>
+        <curriculum>Leadership, Administration</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Officer School</name>
+        <type>Officer Academy</type>
+        <isMilitary>true</isMilitary>
+        <description>Commissioning course for the unit's future officers. Senior O-grades instruct candidates in command leadership, operational strategy, contract negotiation, and the bearing expected of a commissioned officer in the field.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>180</durationDays>
+        <facultySkill>11</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Commissioned Officer</qualification>
+        <curriculum>Leadership, Strategy, Tactics, Training, Negotiation, Protocols/Any</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
+    </academy>
+
+</academies>
