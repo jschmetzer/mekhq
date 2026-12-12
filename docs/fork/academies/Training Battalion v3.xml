@@ -2,7 +2,7 @@
 <!--
 # Training Battalion v3 - custom unit academies for a mercenary training pipeline.
 # Replaces Training Battalion v2.xml (2026-06-08).
-# Design notes: ~/Desktop/Games/2026-12-11-training-battalion-v3-design.md
+# Design notes: docs/fork/training-battalion-v3.md in the jschmetzer/mekhq fork
 #
 # Post-16 academies: minimum age 16, no education gating, graduates taught to Green
 # (educationLevelMax Early Childhood + baseAcademicSkillLevel 1). Curriculum names use the

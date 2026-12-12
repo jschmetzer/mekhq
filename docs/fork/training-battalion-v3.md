@@ -4,7 +4,7 @@
 **Author:** Jason Schmetzer (with Claude assist)
 **Status:** Draft for review; XML authoring after approval
 **Replaces:** `Training Battalion v2.xml` (2026-06-08), design in `2026-06-08-training-battalion-v2-design.md`
-**Target build:** MekHQ personal fork, 0.51.01.16 base (`~/Desktop/Games/MekHQ-personal`)
+**Target build:** MekHQ personal fork, 0.51.01.16 base
 
 ---
 
@@ -257,7 +257,7 @@ Every academy gets a one-paragraph `<description>`, as v2 did.
 
 ## Install
 
-File `Training Battalion v3.xml`, installed to `MekHQ-personal/userdata/data/universe/academies/` (MekHQ loads
+File `Training Battalion v3.xml`, installed to the install's `userdata/data/universe/academies/` (MekHQ loads
 academies from the user folder too, and files there survive jar and data updates). Remove or rename v2 wherever it is
 installed so the two sets don't both appear. The academy set name comes from the file, so people enrolled in v2
 courses should graduate before switching.
