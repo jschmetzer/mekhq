@@ -379,4 +379,101 @@
         <baseAcademicSkillLevel>1</baseAcademicSkillLevel>
     </academy>
 
+    <!-- Advanced special-operations schools (2026-12-11): longer courses that teach past Green.
+         Taught level = baseAcademicSkillLevel (educationLevelMax Early Childhood): 2 = Regular, 3 = Veteran. -->
+
+    <academy>
+        <name>Ranger School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>Nine months of special-operations training for the unit's best infantry. Rangers learn to move unseen, live off the land, hunt armor on foot and lead small teams deep behind the line. Instructors are veterans of long-range reconnaissance and anti-Mek work.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>270</durationDays>
+        <facultySkill>12</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Special Forces</qualification>
+        <curriculum>Small Arms, Anti-Mek, Survival/Any, Stealth, Perception</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Pathfinder</qualification>
+        <curriculum>Small Arms, Tactics, Perception</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>3</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Mek Aces School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>An advanced BattleMech course for pilots who have already finished the Mek A-School. Nine months of live-fire exercises, duelling and lance-level tactics under the unit's best MechWarriors.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>270</durationDays>
+        <facultySkill>11</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>MekWarrior Ace</qualification>
+        <curriculum>Piloting/Mek, Gunnery/Mek, Tactics</curriculum>
+        <qualificationStartYear>2439</qualificationStartYear>
+        <baseAcademicSkillLevel>2</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Advanced Flight School</name>
+        <type>Basic Training</type>
+        <isMilitary>true</isMilitary>
+        <description>Advanced air combat course for aerospace pilots, aircraft pilots and VTOL crews. Nine months of combat flying, strafing runs and close air support doctrine.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>270</durationDays>
+        <facultySkill>11</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Aerospace Ace</qualification>
+        <curriculum>Piloting/Aerospace, Gunnery/Aerospace, Tactics</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Aviator Ace</qualification>
+        <curriculum>Piloting/Aircraft, Gunnery/Aircraft, Tactics</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>VTOL Ace</qualification>
+        <curriculum>Piloting/VTOL, Gunnery/Vehicle, Tactics</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>2</baseAcademicSkillLevel>
+    </academy>
+
+    <academy>
+        <name>Advanced Technical and Medical School</name>
+        <type>College</type>
+        <isMilitary>true</isMilitary>
+        <description>Master-level training for the unit's senior technicians and surgeons. Master techs are taught every system on their machines to a higher standard; surgeons train in complex surgery, trauma care and running an infirmary.</description>
+        <isHomeSchool>true</isHomeSchool>
+        <locationSystem>Terra</locationSystem>
+        <constructionYear>2300</constructionYear>
+        <tuition>0</tuition>
+        <educationLevelMax>Early Childhood</educationLevelMax>
+        <durationDays>270</durationDays>
+        <facultySkill>11</facultySkill>
+        <ageMin>16</ageMin>
+        <qualification>Master Mek Technician</qualification>
+        <curriculum>Tech/Mek, Tech/Myomer, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2439</qualificationStartYear>
+        <qualification>Master Vehicle Mechanic</qualification>
+        <curriculum>Tech/Vehicle, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <qualification>Master Aero Technician</qualification>
+        <curriculum>Tech/Aerospace, Tech/Aeronautics, Tech/Jets, Tech/Electronic, Tech/Mechanical, Tech/Nuclear, Tech/Weapons, Administration</curriculum>
+        <qualificationStartYear>2314</qualificationStartYear>
+        <qualification>Surgeon</qualification>
+        <curriculum>Surgery/Any, MedTech, Tech/Cybernetics, Administration</curriculum>
+        <qualificationStartYear>2300</qualificationStartYear>
+        <baseAcademicSkillLevel>2</baseAcademicSkillLevel>
+    </academy>
+
 </academies>

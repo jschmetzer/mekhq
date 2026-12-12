@@ -134,7 +134,24 @@ School. Nothing is left, so the academy goes. (Alternative: keep it as the home 
 | Staff School | NCO Academy | 120 | 10 | yes | reworked |
 | Officer School | Officer Academy | 180 | 11 | yes | skill names |
 
-Total: 15 academies (v2: 14).
+Total: 15 academies (v2: 14), plus the 4 advanced schools below (19).
+
+### Advanced special-operations schools (added 2026-12-11)
+
+Longer courses (270 days) that teach past Green. Graduate level is the `baseAcademicSkillLevel` (with
+`educationLevelMax` Early Childhood, `Academy.getEducationLevel` is always 0), so base 2 = Regular and base 3 = Veteran.
+MekHQ has no skill-prerequisite check, so these are open to anyone 16+; "advanced" is by choice, time and graduation
+risk (higher `facultySkill`).
+
+| Academy | Type | Level taught | facultySkill | Courses |
+|---|---|---|---|---|
+| Ranger School | Basic Training | Veteran (3) | 12 | Special Forces; Pathfinder |
+| Mek Aces School | Basic Training | Regular (2) | 11 | MekWarrior Ace |
+| Advanced Flight School | Basic Training | Regular (2) | 11 | Aerospace Ace; Aviator Ace; VTOL Ace |
+| Advanced Technical and Medical School | College | Regular (2) | 11 | Master Mek Technician; Master Vehicle Mechanic; Master Aero Technician; Surgeon |
+
+Tech bundles match Tech School; Surgeon is Surgery/Any, MedTech, Tech/Cybernetics, Administration. The taught level comes
+from reading the code; it has not been confirmed in a game run yet.
 
 ## Courses
 
@@ -264,8 +281,7 @@ courses should graduate before switching.
 
 ## Not in v3
 
-- Advanced special-operations schools (long-term wish): longer courses beyond the A-Schools, for special operations.
-  To be designed separately; they would likely teach above Green, so they need their own graduate-level decision.
+- Advanced special-operations schools: now in the set, see "Advanced special-operations schools" above.
 - ProtoMek courses (excluded since v2).
 - Civilian side professions. MekHQ's ~237 civilian professions still use only the pre-September skills; none uses
   any specialist tech skill. Remapping them (e.g. Civilian Aero Mechanic → Aeronautics/Jets, Mek Range Instructor →

@@ -6,6 +6,18 @@ message records which one and whether it was open or merged at the time.
 
 ## 2026-12-11
 
+### Advanced special-operations schools
+
+Four new Training Battalion v3 schools that teach past Green, 270 days each: Ranger School (Veteran), Mek Aces School,
+Advanced Flight School, and Advanced Technical and Medical School (all Regular). Data only: the taught level is the
+academy's base skill level, so no code changed. There is no prerequisite check, so any 16-year-old can enrol; the cost is
+time and a harder graduation roll. Details: [training-battalion-v3.md](training-battalion-v3.md).
+
+- Checked by loading the file through MekHQ's academy loader: all 19 academies load and every course skill is recognized.
+  The taught level is from reading the code, not a game run.
+- Install note: copy the XML into the game's own `data/universe/academies/` folder. The `userdata/` folder only works
+  if the User Files Directory setting points at it.
+
 ### Trainer professions use the skills they teach
 
 Mek Range Instructor is now judged on Gunnery/Mek and Training (was Leadership). Astech Trainer is now judged on
@@ -19,7 +31,7 @@ A custom set of unit-run academies (15 schools, pre-16 through Officer School) f
 Post-16 schools take anyone 16 or older and teach to Green; tech courses teach the full specialist tech skill set, so
 graduates can do every repair a hired tech can. It's a data file, not code: copy
 [academies/Training Battalion v3.xml](<academies/Training Battalion v3.xml>) into the install's
-`userdata/data/universe/academies/` folder. Design and course list: [training-battalion-v3.md](training-battalion-v3.md).
+`data/universe/academies/` folder (or `userdata/` if the User Files Directory setting points there). Design and course list: [training-battalion-v3.md](training-battalion-v3.md).
 
 - Checked by loading it through MekHQ's academy loader: all 15 academies load and every course skill is recognized.
 
