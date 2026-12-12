@@ -6,6 +6,15 @@ message records which one and whether it was open or merged at the time.
 
 ## 2026-12-11
 
+### Paid training cycles
+
+A three-month training cycle the unit pays for between contracts, offered on the 1st of each month. Training teams
+train every week for the term; better hiring halls and academies raise how far trainees can go, and academies cut the
+fee. Off by default (**Education → Training Cycles**). Design and tables: [training-cycle.md](training-cycle.md).
+
+- Unit tests cover offers, fees, the term, interruptions and the saved value. The offer dialog and a full game
+  month have not been run by hand.
+
 ### Advanced special-operations schools
 
 Four new Training Battalion v3 schools that teach past Green, 270 days each: Ranger School (Veteran), Mek Aces School,

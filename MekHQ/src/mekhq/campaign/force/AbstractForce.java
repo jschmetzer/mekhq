@@ -120,6 +120,7 @@ public abstract class AbstractForce {
     private StandardFormationIcon unitIcon = new UnitIcon(null, null);
     private String retainerEmployerCode = null;
     private LocalDate retainerStartDate = null;
+    private mekhq.campaign.personnel.education.TrainingCycle trainingCycle = null;
     private megamek.common.enums.Faction techFaction;
 
     private Finances finances;
@@ -357,6 +358,14 @@ public abstract class AbstractForce {
 
     public void setRetainerEmployerCode(String code) {
         retainerEmployerCode = code;
+    }
+
+    public mekhq.campaign.personnel.education.TrainingCycle getTrainingCycle() {
+        return trainingCycle;
+    }
+
+    public void setTrainingCycle(mekhq.campaign.personnel.education.TrainingCycle trainingCycle) {
+        this.trainingCycle = trainingCycle;
     }
 
     public LocalDate getRetainerStartDate() {

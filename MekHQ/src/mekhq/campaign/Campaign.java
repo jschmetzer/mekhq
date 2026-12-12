@@ -4214,6 +4214,10 @@ public class Campaign implements ITechManager {
             MHQXMLUtility.writeSimpleXMLTag(writer, indent, "retainerStartDate",
                   getPlayerForce().getRetainerStartDate());
         }
+        if (getPlayerForce().getTrainingCycle() != null) {
+            MHQXMLUtility.writeSimpleXMLTag(writer, indent, "trainingCycle",
+                  getPlayerForce().getTrainingCycle().toStorageString());
+        }
         MHQXMLUtility.writeSimpleXMLTag(writer, indent, "crimeRating", getPlayerForce().getRawCrimeRating());
         MHQXMLUtility.writeSimpleXMLTag(writer, indent, "crimePirateModifier",
               getPlayerForce().getCampOpsCrimePirateModifier());

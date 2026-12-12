@@ -480,7 +480,8 @@ public class CampaignNewDayManager {
         }
 
         // Training teams keep training between contracts, with or without StratCon
-        if (today.getDayOfWeek() == DayOfWeek.MONDAY) {
+        boolean isTrainingCycleRunning = mekhq.campaign.personnel.education.TrainingCycle.processTrainingCycle(campaign);
+        if (!isTrainingCycleRunning && today.getDayOfWeek() == DayOfWeek.MONDAY) {
             processOffContractTraining(campaign);
         }
 

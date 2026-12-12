@@ -97,6 +97,7 @@ class BiographyOptionsModel {
     boolean allAges;
     int militaryAcademyAccidents;
     boolean offContractTraining;
+    boolean trainingCycle;
     int offContractTrainingFeeQuestionable;
     int offContractTrainingFeeMinor;
     int offContractTrainingFeeStandard;
@@ -163,6 +164,7 @@ class BiographyOptionsModel {
         allAges = options.get(CampaignOption.ALL_AGES);
         militaryAcademyAccidents = options.get(CampaignOption.MILITARY_ACADEMY_ACCIDENTS);
         offContractTraining = options.get(CampaignOption.OFF_CONTRACT_TRAINING);
+        trainingCycle = options.get(CampaignOption.TRAINING_CYCLE);
         offContractTrainingFeeQuestionable = options.get(CampaignOption.OFF_CONTRACT_TRAINING_FEE_QUESTIONABLE);
         offContractTrainingFeeMinor = options.get(CampaignOption.OFF_CONTRACT_TRAINING_FEE_MINOR);
         offContractTrainingFeeStandard = options.get(CampaignOption.OFF_CONTRACT_TRAINING_FEE_STANDARD);
@@ -236,6 +238,7 @@ class BiographyOptionsModel {
         options.set(CampaignOption.ALL_AGES, allAges);
         options.set(CampaignOption.MILITARY_ACADEMY_ACCIDENTS, militaryAcademyAccidents);
         options.set(CampaignOption.OFF_CONTRACT_TRAINING, offContractTraining);
+        options.set(CampaignOption.TRAINING_CYCLE, trainingCycle);
         options.set(CampaignOption.OFF_CONTRACT_TRAINING_FEE_QUESTIONABLE, offContractTrainingFeeQuestionable);
         options.set(CampaignOption.OFF_CONTRACT_TRAINING_FEE_MINOR, offContractTrainingFeeMinor);
         options.set(CampaignOption.OFF_CONTRACT_TRAINING_FEE_STANDARD, offContractTrainingFeeStandard);

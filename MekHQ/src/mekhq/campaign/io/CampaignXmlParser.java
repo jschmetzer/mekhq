@@ -264,6 +264,10 @@ public record CampaignXmlParser(InputStream is, MekHQ app) {
                     playerForce.setRetainerEmployerCode(childNode.getTextContent());
                 } else if (nodeName.equalsIgnoreCase("retainerStartDate")) {
                     playerForce.setRetainerStartDate(LocalDate.parse(childNode.getTextContent()));
+                } else if (nodeName.equalsIgnoreCase("trainingCycle")) {
+                    playerForce.setTrainingCycle(
+                          mekhq.campaign.personnel.education.TrainingCycle.fromStorageString(
+                                childNode.getTextContent()));
                 } else if (nodeName.equalsIgnoreCase("crimeRating")) {
                     int crimeRating = parseInt(childNode.getTextContent());
                     playerForce.setCamOpsCrimeRating(crimeRating);

@@ -89,6 +89,7 @@ class EducationPage {
     private JSpinner spnFacultyXpMultiplier;
     private JPanel pnlOffContractTraining;
     private JCheckBox chkOffContractTraining;
+    private JCheckBox chkTrainingCycle;
     private JLabel lblOffContractTrainingFeeQuestionable;
     private JSpinner spnOffContractTrainingFeeQuestionable;
     private JLabel lblOffContractTrainingFeeMinor;
@@ -336,6 +337,9 @@ class EducationPage {
         chkOffContractTraining = new CampaignOptionsCheckBox("OffContractTraining",
               getMetadata(new Version("0.51.01.16")));
         chkOffContractTraining.addMouseListener(createTipPanelUpdater("OffContractTraining"));
+        chkTrainingCycle = new CampaignOptionsCheckBox("TrainingCycle",
+              getMetadata(new Version("0.51.01.16")));
+        chkTrainingCycle.addMouseListener(createTipPanelUpdater("TrainingCycle"));
         lblOffContractTrainingFeeQuestionable = new CampaignOptionsLabel("OffContractTrainingFeeQuestionable",
               getMetadata(new Version("0.51.01.16")));
         lblOffContractTrainingFeeQuestionable.addMouseListener(createTipPanelUpdater("OffContractTrainingFeeQuestionable"));
@@ -365,6 +369,7 @@ class EducationPage {
               LABEL_COLUMN_WIDTH,
               CONTROL_COLUMN_WIDTH);
         panel.addCheckBox(chkOffContractTraining);
+        panel.addCheckBox(chkTrainingCycle);
         panel.addRow(lblOffContractTrainingFeeQuestionable, spnOffContractTrainingFeeQuestionable);
         panel.addRow(lblOffContractTrainingFeeMinor, spnOffContractTrainingFeeMinor);
         panel.addRow(lblOffContractTrainingFeeStandard, spnOffContractTrainingFeeStandard);
@@ -401,6 +406,7 @@ class EducationPage {
         chkAllAges.setSelected(model.allAges);
         spnMilitaryAcademyAccidents.setValue(model.militaryAcademyAccidents);
         chkOffContractTraining.setSelected(model.offContractTraining);
+        chkTrainingCycle.setSelected(model.trainingCycle);
         spnOffContractTrainingFeeQuestionable.setValue(model.offContractTrainingFeeQuestionable);
         spnOffContractTrainingFeeMinor.setValue(model.offContractTrainingFeeMinor);
         spnOffContractTrainingFeeStandard.setValue(model.offContractTrainingFeeStandard);
@@ -435,6 +441,7 @@ class EducationPage {
         model.allAges = chkAllAges.isSelected();
         model.militaryAcademyAccidents = (int) spnMilitaryAcademyAccidents.getValue();
         model.offContractTraining = chkOffContractTraining.isSelected();
+        model.trainingCycle = chkTrainingCycle.isSelected();
         model.offContractTrainingFeeQuestionable = (int) spnOffContractTrainingFeeQuestionable.getValue();
         model.offContractTrainingFeeMinor = (int) spnOffContractTrainingFeeMinor.getValue();
         model.offContractTrainingFeeStandard = (int) spnOffContractTrainingFeeStandard.getValue();

@@ -333,6 +333,8 @@ public final class CampaignOption<T> {
           of(Double.class, 0.0, "roleplaySkillTrainingCostMultiplier");
     public static final CampaignOption<Boolean> OFF_CONTRACT_TRAINING =
           of(Boolean.class, false, "offContractTraining");
+    public static final CampaignOption<Boolean> TRAINING_CYCLE =
+          of(Boolean.class, false, "trainingCycle");
     public static final CampaignOption<Integer> OFF_CONTRACT_TRAINING_FEE_QUESTIONABLE =
           of(Integer.class, 10_000, "offContractTrainingFeeQuestionable");
     public static final CampaignOption<Integer> OFF_CONTRACT_TRAINING_FEE_MINOR =
