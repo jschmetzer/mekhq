@@ -176,6 +176,7 @@ import mekhq.gui.dialog.crewAssignment.CrewAssignmentDialog;
 import mekhq.gui.dialog.quartermaster.IssueEquipmentDialog;
 import mekhq.gui.dialog.trainingConsole.TrainingConsole;
 import mekhq.gui.displayWrappers.RankDisplay;
+import mekhq.gui.menus.AssignPersonToUnitMenu;
 import mekhq.gui.menus.LocationMenu;
 import mekhq.gui.model.PersonnelTableModel;
 import mekhq.gui.roleplay.OracleConsole;
@@ -2352,6 +2353,9 @@ public class PersonnelTableMouseAdapter extends JPopupMenuAdapter {
             healthcareMenu.add(menuItem);
         }
         JMenuHelpers.addMenuIfNonEmpty(popup, healthcareMenu);
+
+        // Fork: the classic cascading assignment menu, restored alongside upstream's Crew Assignment dialog.
+        JMenuHelpers.addMenuIfNonEmpty(popup, new AssignPersonToUnitMenu(getCampaign(), selected));
 
         menuItem = new JMenuItem(resources.getString("crewAssignment.text"));
         menuItem.setToolTipText(resources.getString("crewAssignment.toolTipText"));
